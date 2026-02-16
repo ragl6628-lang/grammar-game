@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grammar Game - Unit 8</title>
+<style>
+body{
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+.container{
+    width:60%;
+    margin:auto;
+    margin-top:50px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+}
+button{
+    display:block;
+    width:80%;
+    margin:10px auto;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+button:hover{
+    background:#334155;
+    color:white;
+}
+#nextBtn{
+    background:#22c55e;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>🎮 Grammar Challenge - Unit 8</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<button id="nextBtn" onclick="nextQuestion()">Next</button>
+<p id="score"></p>
+
+<!-- أصوات الإجابة -->
+<audio id="correctSound" src="correct.mp3"></audio>
+<audio id="wrongSound" src="wrong.mp3"></audio>
+</div>
+
+<script>
+const quiz = [
+{
+question:"Swimming ___ good for your health.",
+answers:["are","is","were"],
+correct:1
+},
+{
+question:"Not warming up ___ dangerous.",
+answers:["is","are","be"],
+correct:0
+},
+{
+question:"Getting enough sleep ___ important.",
+answers:["are","is","were"],
+correct:1
+},
+{
+question:"This is the most exciting game I ___ ever watched.",
+answers:["have","has","had"],
+correct:0
+},
+{
+question:"He is the best player she ___ ever seen.",
+answers:["have","has","is"],
+correct:1
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+    const q = quiz[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+    q.answers.forEach((answer,index)=>{
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = function(){
+            if(index === q.correct){
+                score++;
+                document.getElementById("correctSound").play(); // تشغيل صوت صح
+                alert("Correct! 🎉");
+            }else{
+                document.getElementById("wrongSound").play(); // تشغيل صوت غلط
+                alert("Wrong ❌");
+            }
+        };
+        answersDiv.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    currentQuestion++;
+    if(currentQuestion < quiz.length){
+        loadQuestion();
+    }else{
+        document.getElementById("question").innerText = "Game Over 🎉";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("score").innerText = "Your Score: " + score + " / " + quiz.length;
+        document.getElementById("nextBtn").style.display="none";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
